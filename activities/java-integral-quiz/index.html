@@ -53,13 +53,33 @@
 .practice .choice-code{display:block;min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.86rem;line-height:1.65;font-weight:500;tab-size:4;text-align:left;direction:ltr;color:#152839}
 .choice-code .tok-keyword{color:#7139a0}.choice-code .tok-type{color:#075c71}.choice-code .tok-string{color:#286721}.choice-code .tok-number{color:#8c4a05}.choice-code .tok-comment{color:#52677c}.choice-code .tok-annotation{color:#80571a}.choice-code .tok-method{color:#1c5296}.choice-code .tok-operator{color:#44556b}
 @media(max-width:600px){.practice #snippet{padding:12px;font-size:.8rem;line-height:1.6}.practice .choice-code{font-size:.8rem}.practice label.choice{gap:8px;padding:12px}.practice .choice-content:has(.choice-code){gap:6px}}
+/* Semantic icons: one local line family, redundant to accessible text. */
+.practice .ui-icon{width:1.1em;height:1.1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em;pointer-events:none}
+.practice button:has(.ui-icon),.practice header nav a,.practice .icon-heading{display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+.practice .icon-heading{justify-content:flex-start;align-items:flex-start}
+.practice button .ui-label{min-width:0;text-align:center}
+.practice #next .ui-icon{order:2}
+.practice #map-details summary{display:flex;align-items:center;gap:.5em;list-style:none}
+.practice #map-details summary::-webkit-details-marker{display:none}
+.practice .disclosure-icon{margin-left:auto}
+.practice #map-details[open] .disclosure-icon{transform:rotate(180deg)}
+.practice .map-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0}
+.practice .map-legend>span{display:inline-flex;align-items:center;gap:5px}
+.practice .legend-pending{width:13px;height:13px;border:1px dashed currentColor;border-radius:3px}
+.practice .numbers button{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;line-height:1.15;min-height:38px}
+.practice .numbers .ui-icon{width:12px;height:12px}
+.practice .numbers .number-label{width:100%;text-align:center}
+.practice .numbers .icon-indicators{display:flex;gap:2px;justify-content:center;min-height:12px}
+.practice .numbers button.done .ui-icon{color:#137e66}
+.practice .numbers button:disabled .ui-icon{color:inherit}
+@media(max-width:600px){.practice .question-nav button{gap:.35em;font-size:.9rem}.practice .numbers button{min-height:40px}}
 </style>
 <script defer src="questions.js?v=1.2.1"></script>
-<script defer src="quiz.js?v=1.2.1"></script>
+<script defer src="quiz.js?v=1.2.2"></script>
 </head>
 <body class="practice">
 <a class="skip-link" href="#main">Ir al contenido</a>
-<header><nav><a href="../../">Academic Labs · ADÜMÜN</a><a href="../../explore/?topic=poo-java">Explorar prácticas de Java</a></nav></header>
+<header><nav><a href="../../"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#home"></use></svg><span>Academic Labs · ADÜMÜN</span></a><a href="../../explore/?topic=poo-java"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#checks"></use></svg><span>Explorar prácticas de Java</span></a></nav></header>
 <main id="main">
 <div class="eyebrow">Desafío de práctica · Java</div>
 <h1>Java — desafío integral</h1>
@@ -75,9 +95,9 @@
 <li>Avanza una pregunta a la vez. Puedes dejarla sin responder, marcarla para revisar y regresar a cualquiera que hayas visitado. Las preguntas todavía no visitadas permanecen bloqueadas.</li>
 <li>Al terminar, revisa tu avance, ingresa tu nombre y RUT y descarga un TXT para entregar a tu docente. No se muestran soluciones ni se califica automáticamente.</li>
 </ul>
-<div class="integrity-note"><strong>Modo protegido · pantalla completa obligatoria</strong><p>Al comenzar se activará pantalla completa. Permanece en esta ventana: no salgas de pantalla completa, no cambies de pestaña, ventana o aplicación ni recargues la página. La primera interrupción genera una advertencia y exige volver a pantalla completa; una segunda interrupción rechaza el intento y tendrás que empezar de nuevo. El tiempo no se detiene. Si una recarga interrumpe el intento, se conserva el progreso mientras siga siendo válido.</p><p>Usa un navegador compatible con pantalla completa y abre esta actividad directamente, no dentro de un marco que la bloquee.</p></div>
+<div class="integrity-note"><strong class="icon-heading"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#governance"></use></svg>Modo protegido · pantalla completa obligatoria</strong><p>Al comenzar se activará pantalla completa. Permanece en esta ventana: no salgas de pantalla completa, no cambies de pestaña, ventana o aplicación ni recargues la página. La primera interrupción genera una advertencia y exige volver a pantalla completa; una segunda interrupción rechaza el intento y tendrás que empezar de nuevo. El tiempo no se detiene. Si una recarga interrumpe el intento, se conserva el progreso mientras siga siendo válido.</p><p>Usa un navegador compatible con pantalla completa y abre esta actividad directamente, no dentro de un marco que la bloquee.</p></div>
 <p class="muted">No se envían datos a servidores. El avance se guarda temporalmente en esta pestaña. El nombre y RUT se usan solo para generar el archivo local. En equipos compartidos, limpia tu sesión al terminar.</p>
-<button id="start" class="primary" type="button">Aceptar reglas y comenzar en pantalla completa</button>
+<button id="start" class="primary" type="button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#fullscreen"></use></svg><span class="ui-label">Aceptar reglas y comenzar en pantalla completa</span></button>
 <p id="start-error" class="warning" role="alert"></p>
 </section>
 <section id="dashboard" class="panel compact" hidden aria-label="Tiempo y avance">
@@ -93,9 +113,9 @@
 <p id="timer-message" class="warning" role="status"></p>
 </section>
 <section id="integrity-panel" class="panel" hidden aria-labelledby="guard-title">
-<h2 id="guard-title" tabindex="-1"></h2>
+<h2 class="icon-heading"><svg class="ui-icon guard-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#warning"></use></svg><span id="guard-title" tabindex="-1"></span></h2>
 <p id="guard-description" role="alert"></p>
-<div class="actions"><button type="button" id="resume-protected" class="primary">Volver a pantalla completa y continuar</button><button type="button" id="restart-protected" class="primary" hidden>Comenzar un nuevo intento</button></div>
+<div class="actions"><button type="button" id="resume-protected" class="primary"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#fullscreen"></use></svg><span class="ui-label">Volver a pantalla completa y continuar</span></button><button type="button" id="restart-protected" class="primary" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#restart"></use></svg><span class="ui-label">Comenzar un nuevo intento</span></button></div>
 <p id="guard-error" class="warning" role="alert"></p>
 </section>
 <section id="question-panel" class="panel" hidden aria-labelledby="question-title">
@@ -104,26 +124,26 @@
 <pre id="snippet" hidden><code id="code"></code></pre>
 <fieldset class="options" id="options"><legend id="instruction"></legend><div id="choices"></div></fieldset>
 <div class="question-nav">
-<button type="button" id="prev">Anterior</button>
-<button type="button" id="clear">Quitar respuesta</button>
-<button type="button" id="flag" aria-pressed="false">Marcar para revisar</button>
-<button type="button" id="next" class="primary">Siguiente →</button>
+<button type="button" id="prev"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#previous"></use></svg><span class="ui-label">Anterior</span></button>
+<button type="button" id="clear"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#close"></use></svg><span class="ui-label">Quitar respuesta</span></button>
+<button type="button" id="flag" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#mark_review"></use></svg><span class="ui-label">Marcar para revisar</span></button>
+<button type="button" id="next" class="primary"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#next"></use></svg><span class="ui-label">Siguiente</span></button>
 </div>
 <p class="muted" id="qstate" aria-live="polite"></p>
 </section>
 <section id="navigator" class="panel compact" hidden>
 <details id="map-details">
-<summary>Revisar preguntas y progreso <span id="map-summary" class="muted"></span></summary>
-<p class="muted">✓ respondida · ⚑ marcada · sin responder: borde discontinuo · bloqueada: aún no visitada.</p>
+<summary><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#checks"></use></svg><span>Revisar preguntas y progreso <span id="map-summary" class="muted"></span></span><svg class="ui-icon disclosure-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#chevron_down"></use></svg></summary>
+<div class="map-legend muted"><span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#status_positive"></use></svg>Respondida</span><span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#mark_review"></use></svg>Marcada</span><span><span class="legend-pending" aria-hidden="true"></span>Sin responder</span><span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#lock"></use></svg>Bloqueada: aún no visitada</span></div>
 <div id="numbers" class="numbers" role="group" aria-label="Navegación por preguntas"></div>
 </details>
-<div class="actions"><button type="button" id="finish-nav" class="primary" disabled>Revisar y finalizar</button><button type="button" id="reset">Reiniciar intento</button></div>
+<div class="actions"><button type="button" id="finish-nav" class="primary" disabled><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#checks"></use></svg><span class="ui-label">Revisar y finalizar</span></button><button type="button" id="reset"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#restart"></use></svg><span class="ui-label">Reiniciar intento</span></button></div>
 </section>
 <section id="finish-panel" class="panel" hidden aria-labelledby="finish-title">
 <h2 id="finish-title" tabindex="-1">Revisión y entrega</h2>
 <p id="finish-summary"></p>
 <p id="finish-help" class="muted"></p>
-<div class="actions"><button type="button" id="review">Volver a revisar preguntas</button></div>
+<div class="actions"><button type="button" id="review"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#previous"></use></svg><span class="ui-label">Volver a revisar preguntas</span></button></div>
 <form id="identity" class="identity" autocomplete="off">
 <label for="name">Nombre completo</label>
 <input id="name" name="name" required maxlength="150" autocomplete="off">
@@ -131,11 +151,11 @@
 <input id="rut" name="rut" required maxlength="16" placeholder="12.345.678-5" aria-describedby="rut-help" autocomplete="off">
 <p id="rut-help" class="muted">Incluye el dígito verificador. Puedes escribirlo con o sin puntos y guion.</p>
 <p class="muted">Al finalizar, el cuestionario bloquea tus respuestas y genera el archivo TXT en este dispositivo. No se transmite tu identidad ni se realiza una entrega automática.</p>
-<button id="download" class="primary" type="submit">Finalizar y descargar TXT</button>
+<button id="download" class="primary" type="submit"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="../../assets/semantic-icons.svg#install"></use></svg><span class="ui-label">Finalizar y descargar TXT</span></button>
 <p id="export-message" role="status"></p>
 </form>
 </section>
-<p class="muted">Práctica autónoma · Academic Labs · v1.2.1. La evidencia local no certifica autoría ni integridad.</p>
+<p class="muted">Práctica autónoma · Academic Labs · v1.2.2. La evidencia local no certifica autoría ni integridad.</p>
 </main>
 </body>
 </html>
