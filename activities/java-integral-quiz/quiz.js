@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const BANK=window.JAVA_QUIZ_QUESTIONS, TOTAL=60, LIMIT=3600000, VERSION="1.2.0", BANK_VERSION="1.1.0", KEY="academic-labs:java-integral-quiz:1.2.0", PREVIOUS="academic-labs:java-integral-quiz:1.1.0", LEGACY="academic-labs:java-integral-quiz:1.0.0";
+const BANK=window.JAVA_QUIZ_QUESTIONS, TOTAL=60, LIMIT=3600000, VERSION="1.2.1", BANK_VERSION="1.1.0", KEY="academic-labs:java-integral-quiz:1.2.0", PREVIOUS="academic-labs:java-integral-quiz:1.1.0", LEGACY="academic-labs:java-integral-quiz:1.0.0";
 const cache=new Map(), $=id=>{if(!cache.has(id))cache.set(id,document.getElementById(id));return cache.get(id);};
 if(!Array.isArray(BANK)||BANK.length!==180||BANK.some((q,i)=>q.id!==i+1||!["single","multi","tf"].includes(q.type)||!Array.isArray(q.options)||q.options.length!==(q.type==="tf"?2:4)||new Set(q.options).size!==q.options.length)){
   $("fatal").hidden=false;$("fatal").textContent="No fue posible cargar el banco completo de preguntas. Recarga antes de comenzar."; $("start").disabled=true;return;
@@ -160,14 +160,19 @@ function showQuestion(focus){
  const q=Q[s.current];$("topic").textContent=q.topic;
  $("kind").textContent={single:"Alternativa única",multi:"Selección múltiple",tf:"Verdadero / falso"}[q.type];
  $("question-title").textContent=(s.current+1)+". "+q.prompt;
- $("snippet").hidden=!q.code;highlight($("code"),q.code||"");
+ $("snippet").hidden=!q.code;highlight($("code"),q.displayCode||q.code||"");$("snippet").scrollLeft=0;
  $("instruction").textContent=q.type==="multi"?"Selecciona todas las alternativas que consideres correctas.":"Selecciona una alternativa.";
  const choices=$("choices");choices.replaceChildren();
  s.selection[s.current].order.forEach((i,displayIndex)=>{
   const option=q.options[i];
   const label=document.createElement("label");label.className="choice";
   const input=document.createElement("input");input.type=q.type==="multi"?"checkbox":"radio";input.name="answer";input.value=String(i);input.checked=s.answers[s.current].includes(i);input.disabled=locked();
-  const span=document.createElement("span");span.textContent=(q.type==="tf"?"":String.fromCharCode(65+displayIndex)+". ")+option;
+  const span=document.createElement("span");span.className="choice-content";
+  if(q.codeOptions){
+   const letter=document.createElement("span");letter.className="choice-letter";letter.textContent=String.fromCharCode(65+displayIndex)+".";
+   const code=document.createElement("code");code.className="choice-code";highlight(code,q.displayOptions?.[i]||option);
+   span.append(letter,code);
+  }else span.textContent=(q.type==="tf"?"":String.fromCharCode(65+displayIndex)+". ")+option;
   label.append(input,span);choices.append(label);
   input.addEventListener("change",()=>{
    if(enforce()||locked()||guardAction())return;
