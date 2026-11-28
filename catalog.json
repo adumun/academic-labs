@@ -1211,6 +1211,40 @@
       "evidence": "txt",
       "version": "1.1.0",
       "status": "published"
+    },
+    {
+      "id": "java-integral-quiz",
+      "title": "Java — desafío integral de 60 preguntas",
+      "description": "Práctica individual de nivel junior con lectura de código, alternativas únicas y múltiples y verdadero/falso. Navegación secuencial, revisión y evidencia TXT local.",
+      "topicIds": [
+        "fundamentos-java",
+        "poo-java",
+        "colecciones-java",
+        "interfaces-graficas-javafx",
+        "arquitectura-mvc-persistencia",
+        "formatos-de-datos-json",
+        "persistencia-relacional-jdbc"
+      ],
+      "courseCodes": [],
+      "learningObjectives": [
+        "Interpretar expresiones, control de flujo, métodos y código orientado a objetos",
+        "Analizar colecciones, excepciones, interfaces y polimorfismo",
+        "Reconocer responsabilidades en aplicaciones JavaFX y MVC",
+        "Interpretar persistencia JSON, JDBC, CRUD y DAO"
+      ],
+      "icon": "☕",
+      "durationMinutes": 60,
+      "tags": [
+        "java",
+        "poo",
+        "cuestionario",
+        "práctica",
+        "junior"
+      ],
+      "path": "/activities/java-integral-quiz/",
+      "evidence": "txt",
+      "version": "1.0.0",
+      "status": "published"
     }
   ]
 }
