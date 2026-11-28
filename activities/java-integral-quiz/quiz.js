@@ -1,19 +1,42 @@
 (() => {
 "use strict";
-const Q=window.JAVA_QUIZ_QUESTIONS, TOTAL=60, LIMIT=3600000, KEY="academic-labs:java-integral-quiz:1.0.0";
-const $=id=>document.getElementById(id);
-if(!Array.isArray(Q)||Q.length!==TOTAL||Q.some((q,i)=>q.id!==i+1||!["single","multi","tf"].includes(q.type)||!Array.isArray(q.options)||q.options.length!==(q.type==="tf"?2:4))){
+const BANK=window.JAVA_QUIZ_QUESTIONS, TOTAL=60, LIMIT=3600000, VERSION="1.1.0", KEY="academic-labs:java-integral-quiz:1.1.0", LEGACY="academic-labs:java-integral-quiz:1.0.0";
+const cache=new Map(), $=id=>{if(!cache.has(id))cache.set(id,document.getElementById(id));return cache.get(id);};
+if(!Array.isArray(BANK)||BANK.length!==180||BANK.some((q,i)=>q.id!==i+1||!["single","multi","tf"].includes(q.type)||!Array.isArray(q.options)||q.options.length!==(q.type==="tf"?2:4)||new Set(q.options).size!==q.options.length)){
   $("fatal").hidden=false;$("fatal").textContent="No fue posible cargar el banco completo de preguntas. Recarga antes de comenzar."; $("start").disabled=true;return;
 }
-let s=null, stored=true, screen="intro";
-const empty=()=>({version:1,start:Date.now(),deadline:Date.now()+LIMIT,current:0,max:0,answers:Array.from({length:TOTAL},()=>[]),flags:Array(TOTAL).fill(false),times:Array(TOTAL).fill(0),since:Date.now(),screen:"question",ended:null,reason:null,submitted:null});
+const byId=new Map(BANK.map(q=>[q.id,q])), topics=[...new Set(BANK.map(q=>q.topic))], quotas={single:6,multi:2,tf:2};
+if(topics.length!==6||topics.some(topic=>Object.entries(quotas).some(([type,n])=>BANK.filter(q=>q.topic===topic&&q.type===type).length!==n*3))){
+ $("fatal").hidden=false;$("fatal").textContent="No fue posible cargar el cuestionario. Recarga antes de comenzar.";$("start").disabled=true;return;
+}
+let s=null, stored=true, screen="intro", Q=[], navButtons=[], navStates=[];
+function shuffle(items){
+ const a=items.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function sample(){
+ const selected=[];
+ for(const topic of topics)for(const [type,n] of Object.entries(quotas))selected.push(...shuffle(BANK.filter(q=>q.topic===topic&&q.type===type)).slice(0,n));
+ return shuffle(selected).map(q=>({id:q.id,order:shuffle(q.options.map((_,i)=>i))}));
+}
+function attach(){Q=s.selection.map(({id})=>byId.get(id));}
+function validSelection(selection){
+ return Array.isArray(selection)&&selection.length===TOTAL&&new Set(selection.map(x=>x?.id)).size===TOTAL&&selection.every(x=>{
+  const q=byId.get(x?.id);
+  return q&&Array.isArray(x.order)&&x.order.length===q.options.length&&new Set(x.order).size===q.options.length&&x.order.every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length);
+ });
+}
+function attemptId(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);}
+function empty(){const now=Date.now();return {version:2,bankVersion:VERSION,attemptId:attemptId(),selection:sample(),start:now,deadline:now+LIMIT,current:0,max:0,answers:Array.from({length:TOTAL},()=>[]),flags:Array(TOTAL).fill(false),times:Array(TOTAL).fill(0),since:now,screen:"question",ended:null,reason:null,submitted:null};}
 function restore(){
  try{
-  const raw=sessionStorage.getItem(KEY);if(!raw)return;
-  const t=JSON.parse(raw);
-  if(t.version!==1||!Number.isFinite(t.start)||!Number.isFinite(t.deadline)||t.deadline-t.start>LIMIT+1000||!Number.isInteger(t.current)||!Number.isInteger(t.max)||t.current<0||t.current>t.max||t.max>=TOTAL||!Array.isArray(t.answers)||t.answers.length!==TOTAL||!Array.isArray(t.flags)||t.flags.length!==TOTAL||!Array.isArray(t.times)||t.times.length!==TOTAL||!["question","finish"].includes(t.screen))return;
-  if(t.answers.some((a,i)=>!Array.isArray(a)||a.some(v=>!Number.isInteger(v)||v<0||v>=Q[i].options.length)||new Set(a).size!==a.length||(Q[i].type!=="multi"&&a.length>1))||t.times.some(n=>!Number.isFinite(n)||n<0))return;
-  s=t;
+  const raw=sessionStorage.getItem(KEY), legacy=!raw&&sessionStorage.getItem(LEGACY);if(!raw&&!legacy)return;
+  const t=JSON.parse(raw||legacy);
+  if(legacy&&t.version===1){t.version=2;t.bankVersion=VERSION;t.attemptId=attemptId();t.selection=BANK.slice(0,TOTAL).map(q=>({id:q.id,order:q.options.map((_,i)=>i)}));}
+  if(t.version!==2||t.bankVersion!==VERSION||typeof t.attemptId!=="string"||!validSelection(t.selection)||!Number.isFinite(t.start)||!Number.isFinite(t.deadline)||t.deadline-t.start>LIMIT+1000||!Number.isInteger(t.current)||!Number.isInteger(t.max)||t.current<0||t.current>t.max||t.max>=TOTAL||!Array.isArray(t.answers)||t.answers.length!==TOTAL||!Array.isArray(t.flags)||t.flags.length!==TOTAL||!Array.isArray(t.times)||t.times.length!==TOTAL||!["question","finish"].includes(t.screen))return;
+  if(t.answers.some((a,i)=>!Array.isArray(a)||a.some(v=>!Number.isInteger(v)||v<0||v>=byId.get(t.selection[i].id).options.length)||new Set(a).size!==a.length||(byId.get(t.selection[i].id).type!=="multi"&&a.length>1))||t.times.some(n=>!Number.isFinite(n)||n<0))return;
+  s=t;attach();if(legacy){save();if(stored)sessionStorage.removeItem(LEGACY);}
  }catch(e){stored=false;}
 }
 function save(){if(!s)return;try{sessionStorage.setItem(KEY,JSON.stringify(s));}catch(e){stored=false;}$("storage-note").hidden=stored;}
@@ -30,9 +53,11 @@ function enforce(){if(s&&!locked()&&remaining()<=0){stop("timeout");render(true)
 function tick(){
  if(!s)return;
  if(enforce())return;
- $("clock").textContent=fmt(locked()?Math.max(0,s.deadline-s.ended):Math.ceil(remaining()/1000)*1000);
+ const clock=fmt(locked()?Math.max(0,s.deadline-s.ended):Math.ceil(remaining()/1000)*1000);
+ if($("clock").textContent!==clock)$("clock").textContent=clock;
  $("clock").classList.toggle("urgent",!locked()&&remaining()<=300000);
- $("question-clock").textContent=screen==="question"?fmt(elapsedAt(s.current)):"—";
+ const individual=screen==="question"?fmt(elapsedAt(s.current)):"—";
+ if($("question-clock").textContent!==individual)$("question-clock").textContent=individual;
 }
 function dashboard(){
  $("position").textContent=screen==="question"?(s.current+1)+" / "+TOTAL:"— / "+TOTAL;
@@ -45,13 +70,21 @@ function dashboard(){
  tick();
 }
 function renderNumbers(){
- const wrap=$("numbers");wrap.replaceChildren();
- Q.forEach((q,i)=>{
-  const b=document.createElement("button");b.type="button";b.disabled=i>s.max;
-  b.textContent=(i+1)+(s.answers[i].length?" ✓":"")+(s.flags[i]?" ⚑":"");
-  b.classList.add(s.answers[i].length?"done":"pending");if(i===s.current&&screen==="question"){b.classList.add("current");b.setAttribute("aria-current","step");}
-  b.setAttribute("aria-label","Pregunta "+(i+1)+(i>s.max?", no visitada":s.answers[i].length?", respondida":", sin responder")+(s.flags[i]?", marcada":""));
-  b.addEventListener("click",()=>go(i));wrap.append(b);
+ if(!navButtons.length){
+  const wrap=$("numbers");
+  navButtons=Array.from({length:TOTAL},(_,i)=>{
+   const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>go(i));wrap.append(b);return b;
+  });
+ }
+ navButtons.forEach((b,i)=>{
+  const done=s.answers[i].length>0, flagged=s.flags[i], current=i===s.current&&screen==="question", disabled=i>s.max;
+  const state=[done,flagged,current,disabled].join(",");
+  if(navStates[i]===state)return;
+  navStates[i]=state;
+  b.disabled=disabled;b.textContent=(i+1)+(done?" ✓":"")+(flagged?" ⚑":"");
+  b.className=(done?"done":"pending")+(current?" current":"");
+  if(current)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  b.setAttribute("aria-label","Pregunta "+(i+1)+(disabled?", no visitada":done?", respondida":", sin responder")+(flagged?", marcada":""));
  });
 }
 function answerStatus(){
@@ -67,10 +100,11 @@ function showQuestion(focus){
  $("snippet").hidden=!q.code;$("code").textContent=q.code||"";
  $("instruction").textContent=q.type==="multi"?"Selecciona todas las alternativas que consideres correctas.":"Selecciona una alternativa.";
  const choices=$("choices");choices.replaceChildren();
- q.options.forEach((option,i)=>{
+ s.selection[s.current].order.forEach((i,displayIndex)=>{
+  const option=q.options[i];
   const label=document.createElement("label");label.className="choice";
   const input=document.createElement("input");input.type=q.type==="multi"?"checkbox":"radio";input.name="answer";input.value=String(i);input.checked=s.answers[s.current].includes(i);input.disabled=locked();
-  const span=document.createElement("span");span.textContent=(q.type==="tf"?"":String.fromCharCode(65+i)+". ")+option;
+  const span=document.createElement("span");span.textContent=(q.type==="tf"?"":String.fromCharCode(65+displayIndex)+". ")+option;
   label.append(input,span);choices.append(label);
   input.addEventListener("change",()=>{
    if(enforce()||locked())return;
@@ -95,7 +129,7 @@ function render(focus=false){
  if(!s){$("question-panel").hidden=true;$("finish-panel").hidden=true;return;}
  screen=s.screen;
  $("question-panel").hidden=screen!=="question";$("finish-panel").hidden=screen!=="finish";
- dashboard();renderNumbers();if(screen==="question")showQuestion(focus);else showFinish(focus);
+ if(screen==="question")showQuestion(focus);else{dashboard();renderNumbers();showFinish(focus);}
 }
 function go(i){
  if(!s||enforce()||!Number.isInteger(i)||i<0||i>=TOTAL||i>s.max+1||locked()&&i>s.max)return;
@@ -103,14 +137,14 @@ function go(i){
  settle();s.current=i;s.max=Math.max(s.max,i);s.screen="question";screen="question";s.since=locked()?null:Date.now();save();render(true);
 }
 function finish(){if(!s||enforce()||s.max!==TOTAL-1&&!locked())return;setScreen("finish");render(true);}
-$("start").addEventListener("click",()=>{if(s)return;s=empty();save();render(true);});
+$("start").addEventListener("click",()=>{if(s)return;s=empty();attach();save();render(true);});
 $("prev").addEventListener("click",()=>go(s.current-1));
 $("next").addEventListener("click",()=>{if(enforce())return;if(s.current===TOTAL-1)finish();else go(s.current+1);});
 $("clear").addEventListener("click",()=>{if(enforce()||locked())return;s.answers[s.current]=[];save();showQuestion(false);});
 $("flag").addEventListener("click",()=>{if(enforce()||locked())return;s.flags[s.current]=!s.flags[s.current];save();answerStatus();});
 $("finish-nav").addEventListener("click",finish);
 $("review").addEventListener("click",()=>go(s.current));
-$("reset").addEventListener("click",()=>{if(!confirm("¿Reiniciar? Se borrará el avance de este intento. Descarga primero la evidencia si necesitas conservarla."))return;try{sessionStorage.removeItem(KEY);}catch(e){}s=null;screen="intro";$("identity").reset();$("export-message").textContent="";render();$("start").focus();});
+$("reset").addEventListener("click",()=>{if(!confirm("¿Reiniciar? Se borrará el avance de este intento. Descarga primero la evidencia si necesitas conservarla."))return;try{sessionStorage.removeItem(KEY);sessionStorage.removeItem(LEGACY);}catch(e){}s=null;Q=[];screen="intro";$("identity").reset();$("export-message").textContent="";render();$("start").focus();});
 function cleanRut(value){
  const v=value.trim().toUpperCase().replace(/[.\-\s]/g,"");
  if(!/^\d{7,8}[\dK]$/.test(v))return null;
@@ -130,12 +164,14 @@ $("identity").addEventListener("submit",event=>{
  if(!locked()&&!confirm("¿Finalizar y bloquear las respuestas? Quedarán "+(TOTAL-count())+" preguntas sin responder."))return;
  if(!locked())stop("submitted");
  if(!s.submitted)s.submitted=Date.now();save();render(false);
- const lines=["ACADEMIC LABS · ADÜMÜN","Actividad: Java — desafío integral","ID: java-integral-quiz","Versión: 1.0.0","Nombre: "+name,"RUT: "+rut,"Inicio: "+new Date(s.start).toISOString(),"Fin: "+new Date(s.ended).toISOString(),"Exportación: "+new Date().toISOString(),"Motivo de cierre: "+(s.reason==="timeout"?"Tiempo agotado":"Entrega voluntaria"),"Duración: "+fmt(s.ended-s.start),"Respondidas: "+count()+"/"+TOTAL,"Visitadas: "+(s.max+1)+"/"+TOTAL,"","RESPUESTAS",""];
+ const lines=["ACADEMIC LABS · ADÜMÜN","Actividad: Java — desafío integral","ID: java-integral-quiz","Versión: "+VERSION,"Intento: "+s.attemptId,"Nombre: "+name,"RUT: "+rut,"Inicio: "+new Date(s.start).toISOString(),"Fin: "+new Date(s.ended).toISOString(),"Exportación: "+new Date().toISOString(),"Motivo de cierre: "+(s.reason==="timeout"?"Tiempo agotado":"Entrega voluntaria"),"Duración: "+fmt(s.ended-s.start),"Respondidas: "+count()+"/"+TOTAL,"Visitadas: "+(s.max+1)+"/"+TOTAL,"","RESPUESTAS",""];
  Q.forEach((q,i)=>{
-  lines.push(String(i+1).padStart(2,"0")+". ["+q.topic+"] "+q.prompt);
+  const ref="Q"+String(q.id).padStart(3,"0"), order=s.selection[i].order, optionRef=k=>ref+"-O"+(k+1), label=k=>q.type==="tf"?"":String.fromCharCode(65+order.indexOf(k))+". ";
+  lines.push(String(i+1).padStart(2,"0")+". ["+ref+"] ["+q.topic+"] "+q.prompt);
   if(q.code)lines.push(q.code);
-  q.options.forEach((v,j)=>lines.push("  "+(q.type==="tf"?"":String.fromCharCode(65+j)+". ")+v));
-  lines.push("Respuesta: "+(s.answers[i].length?s.answers[i].map(j=>(q.type==="tf"?"":String.fromCharCode(65+j)+". ")+q.options[j]).join(" | "):"SIN RESPONDER"),"Visitada: "+(i<=s.max?"Sí":"No")+" · Marcada: "+(s.flags[i]?"Sí":"No")+" · Tiempo: "+fmt(s.times[i]),"");
+  order.forEach(k=>lines.push("  "+label(k)+"["+optionRef(k)+"] "+q.options[k]));
+  const selected=order.filter(k=>s.answers[i].includes(k));
+  lines.push("Respuesta: "+(selected.length?selected.map(k=>label(k)+"["+optionRef(k)+"] "+q.options[k]).join(" | "):"SIN RESPONDER"),"Referencias seleccionadas: "+(selected.length?selected.map(optionRef).join(", "):"NINGUNA"),"Visitada: "+(i<=s.max?"Sí":"No")+" · Marcada: "+(s.flags[i]?"Sí":"No")+" · Tiempo: "+fmt(s.times[i]),"");
  });
  lines.push("Evidencia generada localmente; no incluye calificación ni certifica autoría.");
  const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/plain;charset=utf-8"});
@@ -146,5 +182,5 @@ window.addEventListener("pagehide",()=>{if(s){if(!locked()&&remaining()<=0)stop(
 document.addEventListener("visibilitychange",()=>{if(s){enforce();save();}});
 restore();
 if(s&&!locked()&&remaining()<=0)stop("timeout");
-render();setInterval(tick,250);
+render();setInterval(()=>{if(s&&!locked())tick();},1000);
 })();
