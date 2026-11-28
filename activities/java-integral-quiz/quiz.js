@@ -190,7 +190,7 @@ function showFinish(focus){
 function render(focus=false){
  const guard=!!s&&(gated()||rejected());
  $("intro").hidden=!!s;$("dashboard").hidden=!s||rejected();$("navigator").hidden=!s||guard;$("integrity-panel").hidden=!guard;
- if(!s||guard){$("question-panel").hidden=true;$("finish-panel").hidden=true;if(guard){if(!rejected()){ $("phase").textContent="Intento interrumpido";$("timer-message").textContent="El tiempo global continúa avanzando."; }showGuard(focus);}return;}
+ if(!s||guard){$("question-panel").hidden=true;$("finish-panel").hidden=true;if(guard){if(!rejected()){ screen=s.screen;dashboard();$("phase").textContent="Intento interrumpido";$("timer-message").textContent="El tiempo global continúa avanzando."; }showGuard(focus);}return;}
  screen=s.screen;
  $("question-panel").hidden=screen!=="question";$("finish-panel").hidden=screen!=="finish";
  if(screen==="question")showQuestion(focus);else{dashboard();renderNumbers();showFinish(focus);}
@@ -204,7 +204,7 @@ function finish(){if(!s||rejected()||enforce()||guardAction()||s.max!==TOTAL-1&&
 $("start").addEventListener("click",()=>{if(!s)enterProtected();});
 $("resume-protected").addEventListener("click",enterProtected);
 $("prev").addEventListener("click",()=>go(s.current-1));
-$("next").addEventListener("click",()=>{if(enforce())return;if(s.current===TOTAL-1)finish();else go(s.current+1);});
+$("next").addEventListener("click",()=>{if(!s||rejected()||enforce()||guardAction())return;if(s.current===TOTAL-1)finish();else go(s.current+1);});
 $("clear").addEventListener("click",()=>{if(enforce()||locked()||guardAction())return;s.answers[s.current]=[];save();showQuestion(false);});
 $("flag").addEventListener("click",()=>{if(enforce()||locked()||guardAction())return;s.flags[s.current]=!s.flags[s.current];save();answerStatus();});
 $("finish-nav").addEventListener("click",finish);
