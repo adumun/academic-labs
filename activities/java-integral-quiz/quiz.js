@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const BANK=window.JAVA_QUIZ_QUESTIONS, TOTAL=60, LIMIT=3600000, VERSION="1.2.1", BANK_VERSION="1.1.0", KEY="academic-labs:java-integral-quiz:1.2.0", PREVIOUS="academic-labs:java-integral-quiz:1.1.0", LEGACY="academic-labs:java-integral-quiz:1.0.0";
+const BANK=window.JAVA_QUIZ_QUESTIONS, TOTAL=60, LIMIT=3600000, VERSION="1.2.2", BANK_VERSION="1.1.0", KEY="academic-labs:java-integral-quiz:1.2.0", PREVIOUS="academic-labs:java-integral-quiz:1.1.0", LEGACY="academic-labs:java-integral-quiz:1.0.0";
 const cache=new Map(), $=id=>{if(!cache.has(id))cache.set(id,document.getElementById(id));return cache.get(id);};
 if(!Array.isArray(BANK)||BANK.length!==180||BANK.some((q,i)=>q.id!==i+1||!["single","multi","tf"].includes(q.type)||!Array.isArray(q.options)||q.options.length!==(q.type==="tf"?2:4)||new Set(q.options).size!==q.options.length)){
   $("fatal").hidden=false;$("fatal").textContent="No fue posible cargar el banco completo de preguntas. Recarga antes de comenzar."; $("start").disabled=true;return;
@@ -10,6 +10,17 @@ if(topics.length!==6||topics.some(topic=>Object.entries(quotas).some(([type,n])=
  $("fatal").hidden=false;$("fatal").textContent="No fue posible cargar el cuestionario. Recarga antes de comenzar.";$("start").disabled=true;return;
 }
 let s=null, stored=true, screen="intro", Q=[], navButtons=[], navStates=[], entering=false, resetArmed=false;
+const iconNS="http://www.w3.org/2000/svg", iconBase="../../assets/semantic-icons.svg#";
+function makeIcon(role){
+ const svg=document.createElementNS(iconNS,"svg"),use=document.createElementNS(iconNS,"use");
+ svg.setAttribute("class","ui-icon");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
+ use.setAttribute("href",iconBase+role);svg.append(use);return svg;
+}
+function setButtonLabel(id,value,role){
+ const button=$(id),label=button.querySelector(".ui-label");
+ if(label)label.textContent=value;else button.textContent=value;
+ if(role){const use=button.querySelector("use");if(use)use.setAttribute("href",iconBase+role);}
+}
 function shuffle(items){
  const a=items.slice();
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
@@ -90,6 +101,7 @@ function guardAction(){
 function showGuard(focus){
  const last=s.integrity.incidents.at(-1);
  $("guard-title").textContent=rejected()?"Intento rechazado":s.integrity.status==="resume"?"Restablecer pantalla completa":"Advertencia de integridad";
+ const guardUse=document.querySelector(".guard-icon use");if(guardUse)guardUse.setAttribute("href",iconBase+(rejected()?"status_rejected":s.integrity.status==="resume"?"fullscreen":"warning"));
  $("guard-description").textContent=rejected()?"Se detectó una segunda salida del entorno protegido. El intento quedó invalidado y no puede entregarse. Debes comenzar uno nuevo.":s.integrity.status==="resume"?"Activa pantalla completa para continuar con tu intento.":" "+(reasons[last?.reason]||"Se interrumpió el entorno protegido.")+" Esta es tu única advertencia. Regresa a pantalla completa para continuar. Una nueva salida rechazará el intento.";
  $("guard-error").textContent="";
  $("resume-protected").hidden=rejected();
@@ -129,7 +141,11 @@ function renderNumbers(){
   const state=[done,flagged,current,disabled].join(",");
   if(navStates[i]===state)return;
   navStates[i]=state;
-  b.disabled=disabled;b.textContent=(i+1)+(done?" ✓":"")+(flagged?" ⚑":"");
+  b.disabled=disabled;
+  const number=document.createElement("span");number.className="number-label";number.textContent=String(i+1);
+  const indicators=document.createElement("span");indicators.className="icon-indicators";indicators.setAttribute("aria-hidden","true");
+  if(disabled)indicators.append(makeIcon("lock"));else{if(done)indicators.append(makeIcon("status_positive"));if(flagged)indicators.append(makeIcon("mark_review"));}
+  b.replaceChildren(number,indicators);
   b.className=(done?"done":"pending")+(current?" current":"");
   if(current)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
   b.setAttribute("aria-label","Pregunta "+(i+1)+(disabled?", no visitada":done?", respondida":", sin responder")+(flagged?", marcada":""));
@@ -137,7 +153,7 @@ function renderNumbers(){
 }
 function answerStatus(){
  $("qstate").textContent=(s.answers[s.current].length?"Respuesta registrada.":"Sin responder.")+(s.flags[s.current]?" Marcada para revisión.":"");
- $("flag").textContent=s.flags[s.current]?"Quitar marca":"Marcar para revisar";$("flag").setAttribute("aria-pressed",String(s.flags[s.current]));
+ setButtonLabel("flag",s.flags[s.current]?"Quitar marca":"Marcar para revisar");$("flag").setAttribute("aria-pressed",String(s.flags[s.current]));
  $("clear").disabled=locked()||!s.answers[s.current].length;
  dashboard();renderNumbers();
 }
@@ -181,15 +197,15 @@ function showQuestion(focus){
   });
  });
  $("prev").disabled=s.current===0;$("next").disabled=locked()&&s.current>=s.max;
- $("next").textContent=s.current===TOTAL-1?"Revisar y finalizar":s.current===s.max?"Siguiente →":"Siguiente visitada →";
+ setButtonLabel("next",s.current===TOTAL-1?"Revisar y finalizar":s.current===s.max?"Siguiente":"Siguiente visitada",s.current===TOTAL-1?"checks":"next");
  $("flag").disabled=locked();answerStatus();
  if(focus)$("question-title").focus();
 }
 function showFinish(focus){
  $("finish-summary").textContent=count()+" de "+TOTAL+" respondidas; "+(TOTAL-count())+" sin responder; "+s.flags.filter(Boolean).length+" marcadas; "+(s.max+1)+" visitadas.";
  $("finish-help").textContent=locked()?"Tus respuestas están bloqueadas. Puedes descargar la evidencia, incluso si quedaron preguntas pendientes.":"Todavía puedes corregir respuestas dentro del tiempo disponible. Al confirmar la entrega se bloquea el intento.";
- $("review").textContent=locked()?"Consultar preguntas visitadas":"Volver a revisar preguntas";
- $("download").textContent=locked()?"Descargar TXT":"Finalizar y descargar TXT";
+ setButtonLabel("review",locked()?"Consultar preguntas visitadas":"Volver a revisar preguntas");
+ setButtonLabel("download",locked()?"Descargar TXT":"Finalizar y descargar TXT");
  if(focus)$("finish-title").focus();
 }
 function render(focus=false){
@@ -215,9 +231,9 @@ $("flag").addEventListener("click",()=>{if(enforce()||locked()||guardAction())re
 $("finish-nav").addEventListener("click",finish);
 $("review").addEventListener("click",()=>go(s.current));
 function restart(){
- s=null;Q=[];screen="intro";resetArmed=false;leaveFullscreen();try{sessionStorage.removeItem(KEY);sessionStorage.removeItem(PREVIOUS);sessionStorage.removeItem(LEGACY);}catch(e){}$("identity").reset();$("export-message").textContent="";$("reset").textContent="Reiniciar intento";render();$("start").focus();
+ s=null;Q=[];screen="intro";resetArmed=false;leaveFullscreen();try{sessionStorage.removeItem(KEY);sessionStorage.removeItem(PREVIOUS);sessionStorage.removeItem(LEGACY);}catch(e){}$("identity").reset();$("export-message").textContent="";setButtonLabel("reset","Reiniciar intento","restart");render();$("start").focus();
 }
-$("reset").addEventListener("click",()=>{if(!resetArmed){resetArmed=true;$("reset").textContent="Confirmar reinicio (borra el avance)";return;}restart();});
+$("reset").addEventListener("click",()=>{if(!resetArmed){resetArmed=true;setButtonLabel("reset","Confirmar reinicio (borra el avance)","warning");return;}restart();});
 $("restart-protected").addEventListener("click",restart);
 function cleanRut(value){
  const v=value.trim().toUpperCase().replace(/[.\-\s]/g,"");
