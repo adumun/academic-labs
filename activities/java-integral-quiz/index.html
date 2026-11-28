@@ -43,9 +43,19 @@
 .practice .compact{margin:12px 0}
 .practice .compact summary{cursor:pointer;font-weight:750}
 @media(max-width:600px){.metrics{gap:8px 18px}.metric{min-width:80px}.metric strong{font-size:1.2rem}.question-nav button{flex:1 1 auto}.question-nav #next{margin-left:0}.practice .numbers{grid-template-columns:repeat(8,minmax(0,1fr))}.practice .numbers button{min-height:36px}}
+/* Keep code anchored to the left, even when narrow or entering fullscreen. */
+.practice #question-panel,.practice #choices,.practice .choice-content{min-width:0;max-width:100%}
+.practice #snippet{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;text-align:left;direction:ltr;unicode-bidi:isolate;overflow:auto;padding:14px 16px;margin:14px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.practice #snippet code{display:block;min-width:0;width:100%;max-width:100%;margin:0;text-align:left;direction:ltr;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.practice .choice-content{flex:1;display:block;overflow-wrap:anywhere;text-align:left}
+.practice .choice-content:has(.choice-code){display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+.practice .choice-letter{font-weight:750;line-height:1.55}
+.practice .choice-code{display:block;min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.86rem;line-height:1.65;font-weight:500;tab-size:4;text-align:left;direction:ltr;color:#152839}
+.choice-code .tok-keyword{color:#7139a0}.choice-code .tok-type{color:#075c71}.choice-code .tok-string{color:#286721}.choice-code .tok-number{color:#8c4a05}.choice-code .tok-comment{color:#52677c}.choice-code .tok-annotation{color:#80571a}.choice-code .tok-method{color:#1c5296}.choice-code .tok-operator{color:#44556b}
+@media(max-width:600px){.practice #snippet{padding:12px;font-size:.8rem;line-height:1.6}.practice .choice-code{font-size:.8rem}.practice label.choice{gap:8px;padding:12px}.practice .choice-content:has(.choice-code){gap:6px}}
 </style>
-<script defer src="questions.js?v=1.1.0"></script>
-<script defer src="quiz.js?v=1.2.0"></script>
+<script defer src="questions.js?v=1.2.1"></script>
+<script defer src="quiz.js?v=1.2.1"></script>
 </head>
 <body class="practice">
 <a class="skip-link" href="#main">Ir al contenido</a>
@@ -125,7 +135,7 @@
 <p id="export-message" role="status"></p>
 </form>
 </section>
-<p class="muted">Práctica autónoma · Academic Labs · v1.2.0. La evidencia local no certifica autoría ni integridad.</p>
+<p class="muted">Práctica autónoma · Academic Labs · v1.2.1. La evidencia local no certifica autoría ni integridad.</p>
 </main>
 </body>
 </html>
