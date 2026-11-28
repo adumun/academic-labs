@@ -37,8 +37,8 @@
 .practice .compact summary{cursor:pointer;font-weight:750}
 @media(max-width:600px){.metrics{gap:8px 18px}.metric{min-width:80px}.metric strong{font-size:1.2rem}.question-nav button{flex:1 1 auto}.question-nav #next{margin-left:0}.practice .numbers{grid-template-columns:repeat(8,minmax(0,1fr))}.practice .numbers button{min-height:36px}}
 </style>
-<script defer src="questions.js"></script>
-<script defer src="quiz.js"></script>
+<script defer src="questions.js?v=1.1.0"></script>
+<script defer src="quiz.js?v=1.1.0"></script>
 </head>
 <body class="practice">
 <a class="skip-link" href="#main">Ir al contenido</a>
@@ -58,7 +58,7 @@
 <li>Avanza una pregunta a la vez. Puedes dejarla sin responder, marcarla para revisar y regresar a cualquiera que hayas visitado. Las preguntas todavía no visitadas permanecen bloqueadas.</li>
 <li>Al terminar, revisa tu avance, ingresa tu nombre y RUT y descarga un TXT para entregar a tu docente. No se muestran soluciones ni se califica automáticamente.</li>
 </ul>
-<p class="muted">No se envían datos a servidores. El avance se conserva temporalmente en esta pestaña si el navegador permite almacenamiento de sesión; no cierres la pestaña. El nombre y RUT se usan solo para generar el archivo local. En equipos compartidos, limpia tu sesión al terminar.</p>
+<p class="muted">No se envían datos a servidores. Puedes recargar esta misma pestaña y continuar con tu avance y el tiempo restante si el navegador permite almacenamiento de sesión. No cierres la pestaña ni borres sus datos. El nombre y RUT se usan solo para generar el archivo local. En equipos compartidos, limpia tu sesión al terminar.</p>
 <button id="start" class="primary" type="button">Comenzar desafío</button>
 </section>
 <section id="dashboard" class="panel compact" hidden aria-label="Tiempo y avance">
@@ -110,7 +110,7 @@
 <p id="export-message" role="status"></p>
 </form>
 </section>
-<p class="muted">Práctica autónoma · Academic Labs · v1.0.0. La evidencia local no certifica autoría ni integridad.</p>
+<p class="muted">Práctica autónoma · Academic Labs · v1.1.0. La evidencia local no certifica autoría ni integridad.</p>
 </main>
 </body>
 </html>
