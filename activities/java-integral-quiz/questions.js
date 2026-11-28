@@ -80,7 +80,7 @@ window.JAVA_QUIZ_QUESTIONS = [
     "id": 7,
     "topic": "Fundamentos y métodos",
     "type": "single",
-    "prompt": "¿Qué se imprime si este código está dentro de main?",
+    "prompt": "El método doble pertenece a la misma clase que main. ¿Qué imprime la instrucción println?",
     "code": "// Método de la misma clase:\nstatic int doble(int n) { return n * 2; }\n// Dentro de main:\nint x = 4;\ndoble(x);\nSystem.out.println(x);",
     "options": [
       "8",
