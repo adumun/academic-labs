@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java — desafío integral de 60 preguntas · Academic Labs</title>
+<link rel="stylesheet" href="../dsy1102-practice-shared/practice.css">
+<style>
+[hidden]{display:none!important}
+.practice main{max-width:850px}
+.quiz-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.quiz-top p{margin:0}
+.metrics{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0}
+.metric{min-width:110px}
+.metric strong{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+#clock.urgent{color:#a43d23}
+.quiz-heading{font-size:1.35rem}
+.options{border:0;margin:0;padding:0;min-width:0}
+.options legend{font-size:.92rem;color:var(--muted);margin:0 0 8px}
+.practice label.choice{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--border);border-radius:12px;padding:14px;margin:8px 0;background:#fff;cursor:pointer;overflow-wrap:anywhere}
+.choice:has(input:checked){border-color:#137e66!important;background:#e9f8f2!important}
+.choice input{flex:none;width:1.15rem;height:1.15rem;accent-color:#137e66;margin-top:3px}
+.practice button:disabled{opacity:.45;cursor:not-allowed}
+.practice button:focus-visible,.practice input:focus-visible,.practice summary:focus-visible{outline:3px solid #137e66;outline-offset:3px}
+.question-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.question-nav #next{margin-left:auto}
+.practice .numbers{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:14px 0}
+.practice .numbers button{padding:7px 2px;font-size:.84rem}
+.numbers button.done{background:#e5f6ee;border-color:#65a995}
+.numbers button.current{outline:2px solid #137e66;outline-offset:1px}
+.numbers button.pending:not(:disabled){border-style:dashed}
+.practice .identity input{width:100%;font:inherit;padding:12px;border:1px solid #92a9b9;border-radius:10px}
+.practice .warning{color:#8d361f;font-weight:650}
+.practice .actions{align-items:center}
+.practice pre{font-size:.9rem;line-height:1.55}
+.practice .compact{margin:12px 0}
+.practice .compact summary{cursor:pointer;font-weight:750}
+@media(max-width:600px){.metrics{gap:8px 18px}.metric{min-width:80px}.metric strong{font-size:1.2rem}.question-nav button{flex:1 1 auto}.question-nav #next{margin-left:0}.practice .numbers{grid-template-columns:repeat(8,minmax(0,1fr))}.practice .numbers button{min-height:36px}}
+</style>
+<script defer src="questions.js"></script>
+<script defer src="quiz.js"></script>
+</head>
+<body class="practice">
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header><nav><a href="../../">Academic Labs · ADÜMÜN</a><a href="../../explore/?topic=poo-java">Explorar prácticas de Java</a></nav></header>
+<main id="main">
+<div class="eyebrow">Desafío de práctica · Java</div>
+<h1>Java — desafío integral</h1>
+<p class="muted">60 preguntas · Nivel junior · 60 minutos de trabajo · Evidencia descargable</p>
+<noscript><p class="panel">Activa JavaScript para realizar el cuestionario y descargar tus respuestas.</p></noscript>
+<p id="fatal" class="warning" hidden role="alert"></p>
+<section id="intro" class="panel" aria-labelledby="intro-title">
+<h2 id="intro-title">Antes de comenzar</h2>
+<p>Practica fundamentos, programación orientada a objetos, colecciones, JavaFX, MVC y persistencia con JSON y JDBC. Lee cada pregunta y analiza el código cuando corresponda.</p>
+<ul>
+<li>36 preguntas de alternativa única, 12 de selección múltiple y 12 de verdadero/falso.</li>
+<li>Dispone de 60 minutos totales desde que comienzas. Apunta a un minuto por pregunta; puedes distribuir el tiempo libremente. Al agotarse, las respuestas quedan bloqueadas.</li>
+<li>Avanza una pregunta a la vez. Puedes dejarla sin responder, marcarla para revisar y regresar a cualquiera que hayas visitado. Las preguntas todavía no visitadas permanecen bloqueadas.</li>
+<li>Al terminar, revisa tu avance, ingresa tu nombre y RUT y descarga un TXT para entregar a tu docente. No se muestran soluciones ni se califica automáticamente.</li>
+</ul>
+<p class="muted">No se envían datos a servidores. El avance se conserva temporalmente en esta pestaña si el navegador permite almacenamiento de sesión; no cierres la pestaña. El nombre y RUT se usan solo para generar el archivo local. En equipos compartidos, limpia tu sesión al terminar.</p>
+<button id="start" class="primary" type="button">Comenzar desafío</button>
+</section>
+<section id="dashboard" class="panel compact" hidden aria-label="Tiempo y avance">
+<div class="quiz-top"><strong id="phase">Cuestionario en curso</strong><span id="storage-note" class="muted" hidden>Sin almacenamiento de sesión: no recargues.</span></div>
+<div class="metrics">
+<div class="metric"><span class="muted">Tiempo restante</span><strong id="clock" role="timer">60:00</strong></div>
+<div class="metric"><span class="muted">Pregunta actual</span><strong id="position">1 / 60</strong></div>
+<div class="metric"><span class="muted">Tiempo en pregunta</span><strong id="question-clock" role="timer">00:00</strong></div>
+<div class="metric"><span class="muted">Respondidas</span><strong id="answered">0 / 60</strong></div>
+</div>
+<progress id="progress" max="60" value="0" aria-label="Preguntas respondidas"></progress>
+<p class="muted" id="pace">Referencia: 01:00 por pregunta. El tiempo global es el único límite.</p>
+<p id="timer-message" class="warning" role="status"></p>
+</section>
+<section id="question-panel" class="panel" hidden aria-labelledby="question-title">
+<div class="quiz-top"><span id="topic" class="eyebrow"></span><span id="kind" class="muted"></span></div>
+<h2 id="question-title" class="quiz-heading" tabindex="-1"></h2>
+<pre id="snippet" hidden><code id="code"></code></pre>
+<fieldset class="options" id="options"><legend id="instruction"></legend><div id="choices"></div></fieldset>
+<div class="question-nav">
+<button type="button" id="prev">Anterior</button>
+<button type="button" id="clear">Quitar respuesta</button>
+<button type="button" id="flag" aria-pressed="false">Marcar para revisar</button>
+<button type="button" id="next" class="primary">Siguiente →</button>
+</div>
+<p class="muted" id="qstate" aria-live="polite"></p>
+</section>
+<section id="navigator" class="panel compact" hidden>
+<details id="map-details">
+<summary>Revisar preguntas y progreso <span id="map-summary" class="muted"></span></summary>
+<p class="muted">✓ respondida · ⚑ marcada · sin responder: borde discontinuo · bloqueada: aún no visitada.</p>
+<div id="numbers" class="numbers" role="group" aria-label="Navegación por preguntas"></div>
+</details>
+<div class="actions"><button type="button" id="finish-nav" class="primary" disabled>Revisar y finalizar</button><button type="button" id="reset">Reiniciar intento</button></div>
+</section>
+<section id="finish-panel" class="panel" hidden aria-labelledby="finish-title">
+<h2 id="finish-title" tabindex="-1">Revisión y entrega</h2>
+<p id="finish-summary"></p>
+<p id="finish-help" class="muted"></p>
+<div class="actions"><button type="button" id="review">Volver a revisar preguntas</button></div>
+<form id="identity" class="identity" autocomplete="off">
+<label for="name">Nombre completo</label>
+<input id="name" name="name" required maxlength="150" autocomplete="off">
+<label for="rut">RUT</label>
+<input id="rut" name="rut" required maxlength="16" placeholder="12.345.678-5" aria-describedby="rut-help" autocomplete="off">
+<p id="rut-help" class="muted">Incluye el dígito verificador. Puedes escribirlo con o sin puntos y guion.</p>
+<p class="muted">Al finalizar, el cuestionario bloquea tus respuestas y genera el archivo TXT en este dispositivo. No se transmite tu identidad ni se realiza una entrega automática.</p>
+<button id="download" class="primary" type="submit">Finalizar y descargar TXT</button>
+<p id="export-message" role="status"></p>
+</form>
+</section>
+<p class="muted">Práctica autónoma · Academic Labs · v1.0.0. La evidencia local no certifica autoría ni integridad.</p>
+</main>
+</body>
+</html>
