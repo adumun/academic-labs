@@ -32,13 +32,20 @@
 .practice .identity input{width:100%;font:inherit;padding:12px;border:1px solid #92a9b9;border-radius:10px}
 .practice .warning{color:#8d361f;font-weight:650}
 .practice .actions{align-items:center}
-.practice pre{font-size:.9rem;line-height:1.55}
+.practice pre{font-size:clamp(.85rem,1.6vw,.98rem);line-height:1.65;background:#111c2e;color:#e5edf7;border:1px solid #29394e;padding:18px 20px;tab-size:4;overflow-x:auto;white-space:pre;scrollbar-color:#52677e #111c2e}
+.practice pre code{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-ligatures:none;white-space:pre;overflow-wrap:normal;word-break:normal}
+.tok-keyword{color:#c9a5ff;font-weight:600}.tok-type{color:#83d6e7}.tok-string{color:#b2e295}.tok-number{color:#ffd18c}.tok-comment{color:#a3b1c5;font-style:italic}.tok-annotation{color:#eac686}.tok-method{color:#93bfff}.tok-operator{color:#c5d2e4}
+:fullscreen{background:var(--paper,#f5f8fa);overflow:auto}
+.practice #integrity-panel{border:2px solid #ac6535}
+.practice #integrity-panel h2{color:#893d24}
+.practice .integrity-note{border-left:4px solid #ac6535;background:#fff7ed;padding:12px 15px;border-radius:8px;color:#633d22}
+.practice #start-error,.practice #guard-error{margin:10px 0 0}
 .practice .compact{margin:12px 0}
 .practice .compact summary{cursor:pointer;font-weight:750}
 @media(max-width:600px){.metrics{gap:8px 18px}.metric{min-width:80px}.metric strong{font-size:1.2rem}.question-nav button{flex:1 1 auto}.question-nav #next{margin-left:0}.practice .numbers{grid-template-columns:repeat(8,minmax(0,1fr))}.practice .numbers button{min-height:36px}}
 </style>
 <script defer src="questions.js?v=1.1.0"></script>
-<script defer src="quiz.js?v=1.1.0"></script>
+<script defer src="quiz.js?v=1.2.0"></script>
 </head>
 <body class="practice">
 <a class="skip-link" href="#main">Ir al contenido</a>
@@ -58,8 +65,10 @@
 <li>Avanza una pregunta a la vez. Puedes dejarla sin responder, marcarla para revisar y regresar a cualquiera que hayas visitado. Las preguntas todavía no visitadas permanecen bloqueadas.</li>
 <li>Al terminar, revisa tu avance, ingresa tu nombre y RUT y descarga un TXT para entregar a tu docente. No se muestran soluciones ni se califica automáticamente.</li>
 </ul>
-<p class="muted">No se envían datos a servidores. Puedes recargar esta misma pestaña y continuar con tu avance y el tiempo restante si el navegador permite almacenamiento de sesión. No cierres la pestaña ni borres sus datos. El nombre y RUT se usan solo para generar el archivo local. En equipos compartidos, limpia tu sesión al terminar.</p>
-<button id="start" class="primary" type="button">Comenzar desafío</button>
+<div class="integrity-note"><strong>Modo protegido · pantalla completa obligatoria</strong><p>Al comenzar se activará pantalla completa. Permanece en esta ventana: no salgas de pantalla completa, no cambies de pestaña, ventana o aplicación ni recargues la página. La primera interrupción genera una advertencia y exige volver a pantalla completa; una segunda interrupción rechaza el intento y tendrás que empezar de nuevo. El tiempo no se detiene. Si una recarga interrumpe el intento, se conserva el progreso mientras siga siendo válido.</p><p>Usa un navegador compatible con pantalla completa y abre esta actividad directamente, no dentro de un marco que la bloquee.</p></div>
+<p class="muted">No se envían datos a servidores. El avance se guarda temporalmente en esta pestaña. El nombre y RUT se usan solo para generar el archivo local. En equipos compartidos, limpia tu sesión al terminar.</p>
+<button id="start" class="primary" type="button">Aceptar reglas y comenzar en pantalla completa</button>
+<p id="start-error" class="warning" role="alert"></p>
 </section>
 <section id="dashboard" class="panel compact" hidden aria-label="Tiempo y avance">
 <div class="quiz-top"><strong id="phase">Cuestionario en curso</strong><span id="storage-note" class="muted" hidden>Sin almacenamiento de sesión: no recargues.</span></div>
@@ -70,8 +79,14 @@
 <div class="metric"><span class="muted">Respondidas</span><strong id="answered">0 / 60</strong></div>
 </div>
 <progress id="progress" max="60" value="0" aria-label="Preguntas respondidas"></progress>
-<p class="muted" id="pace">Referencia: 01:00 por pregunta. El tiempo global es el único límite.</p>
+<p class="muted" id="pace">Referencia: 01:00 por pregunta · Tiempo global de 60 minutos · Modo protegido.</p>
 <p id="timer-message" class="warning" role="status"></p>
+</section>
+<section id="integrity-panel" class="panel" hidden aria-labelledby="guard-title">
+<h2 id="guard-title" tabindex="-1"></h2>
+<p id="guard-description" role="alert"></p>
+<div class="actions"><button type="button" id="resume-protected" class="primary">Volver a pantalla completa y continuar</button><button type="button" id="restart-protected" class="primary" hidden>Comenzar un nuevo intento</button></div>
+<p id="guard-error" class="warning" role="alert"></p>
 </section>
 <section id="question-panel" class="panel" hidden aria-labelledby="question-title">
 <div class="quiz-top"><span id="topic" class="eyebrow"></span><span id="kind" class="muted"></span></div>
@@ -110,7 +125,7 @@
 <p id="export-message" role="status"></p>
 </form>
 </section>
-<p class="muted">Práctica autónoma · Academic Labs · v1.1.0. La evidencia local no certifica autoría ni integridad.</p>
+<p class="muted">Práctica autónoma · Academic Labs · v1.2.0. La evidencia local no certifica autoría ni integridad.</p>
 </main>
 </body>
 </html>
