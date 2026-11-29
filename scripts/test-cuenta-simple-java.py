@@ -59,8 +59,13 @@ def run_case(name, sources, expected, reject=False):
         folder = Path(temp)
         for filename, source in sources.items():
             (folder / filename).write_text(source + "\n", encoding="utf-8")
-        invoke(["javac", "--release", "21", "-encoding", "UTF-8", *sources], folder)
-        stdout, stderr = invoke(["java", "-cp", str(folder), "Main"], folder)
+        compile_args = ["Main.java"] + (["Cuenta.java"] if "Cuenta.java" in sources else [])
+        require(set(compile_args) == set(sources), "Unexpected source inventory")
+        invoke(["javac", *compile_args], folder)
+        for filename in compile_args:
+            require((folder / filename).with_suffix(".class").is_file(),
+                    f"Missing compiled artifact: {filename}")
+        stdout, stderr = invoke(["java", "-cp", ".", "Main"], folder)
         require(not stderr, f"{name}: unexpected stderr")
         observed = stdout.splitlines()
         if reject:
