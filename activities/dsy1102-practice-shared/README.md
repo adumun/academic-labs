@@ -11,3 +11,7 @@ Cada actividad funciona como página estática sin cuenta ni backend. El código
 `node scripts/test-dsy1102-practice.mjs`
 
 El test verifica catálogo, rutas, número de tareas, IDs, labels, anclas y enlaces fuente. No sustituye revisión pedagógica, HTTP, ejecución Java/JavaFX/JDBC ni prueba móvil del comportamiento/exportación. Cloudflare preview y aceptación antes de merge. No extender el código compartido a otras modalidades si no hay necesidad real.
+
+## Piloto editorial ADU-236
+
+[Estándar y matriz de Cuenta simple](../../docs/quality/hybrid-lab-standard.md). El gate extrae y ejecuta los ejemplos Java reales de la página; la prueba de evidencia usa dobles de DOM. No modifica el JS compartido ni certifica navegador real. Las restantes actividades conservan su alcance y requieren revisión por lote.

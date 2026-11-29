@@ -1,0 +1,46 @@
+name: DSY1102 practice quality
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'activities/**'
+      - 'catalog.json'
+      - 'scripts/test-dsy1102-practice.mjs'
+      - 'scripts/test-cuenta-simple-java.py'
+      - 'scripts/test-practice-evidence.mjs'
+      - '.github/workflows/dsy1102-practice.yml'
+      - 'docs/quality/**'
+  push:
+    branches: [master]
+    paths:
+      - 'activities/**'
+      - 'catalog.json'
+      - 'scripts/test-dsy1102-practice.mjs'
+      - 'scripts/test-cuenta-simple-java.py'
+      - 'scripts/test-practice-evidence.mjs'
+      - '.github/workflows/dsy1102-practice.yml'
+      - 'docs/quality/**'
+permissions:
+  contents: read
+jobs:
+  practice-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check existing catalog and static DOM contracts
+        run: |
+          node --check activities/dsy1102-practice-shared/practice.js
+          node scripts/test-dsy1102-practice.mjs
+      - name: Execute published Cuenta simple Java examples
+        run: python3 scripts/test-cuenta-simple-java.py
+      - name: Verify evidence behavior with isolated DOM doubles
+        run: node scripts/test-practice-evidence.mjs
