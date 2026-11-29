@@ -865,7 +865,7 @@
     {
       "id": "cuenta-simple-lab",
       "title": "Cuenta simple — de lógica a objetos",
-      "description": "Crea CuentaSimple desde cero. Calcula y consulta saldo primero en main, luego con método y finalmente con Cuenta. No es una aplicación bancaria real. 4 checkpoints con guías de ejecución local.",
+      "description": "Laboratorio guiado autónomo: evoluciona un cálculo en main a un método reutilizable y a dos objetos Cuenta con estado independiente. Cuatro checkpoints, casos de contraste y evidencia local.",
       "topicIds": [
         "poo-java"
       ],
@@ -873,11 +873,10 @@
         "DSY1102"
       ],
       "learningObjectives": [
-        "Primer cálculo",
-        "Método reutilizable",
-        "Clase Cuenta",
-        "Pruebas y explicación",
-        "Comprobar el comportamiento y justificar decisiones mediante evidencia local"
+        "Predecir y comprobar un cálculo con datos conocidos",
+        "Distinguir parámetros, argumentos y retorno al reutilizar un método",
+        "Construir dos objetos y comprobar la independencia del estado",
+        "Contrastar casos esperados y observados y explicar una hipótesis de fallo"
       ],
       "icon": "🧪",
       "tags": [
@@ -888,7 +887,7 @@
       ],
       "path": "/activities/cuenta-simple-lab/",
       "evidence": "txt",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "published"
     },
     {
