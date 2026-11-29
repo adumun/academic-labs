@@ -39,3 +39,20 @@
     .practice-carousel .carousel-controls button{padding:8px 6px;font-size:.86rem}
     .practice-carousel .carousel-controls span{font-size:.8rem}
 }
+
+/* Chapter + micro-slide: compact controls, no forced viewport height. */
+.practice-carousel .carousel-slide-picker{margin:8px 0 12px}
+.practice-carousel .carousel-slide-picker label{font-size:.82rem;margin:0 0 4px}
+.practice-carousel .carousel-slide-picker select{width:100%;min-height:44px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--ink);font:inherit;padding:8px}
+.practice-carousel #practice-slides>article>h2{font-size:1rem;color:var(--muted);margin:0 0 10px}
+.practice-carousel [data-slide]>h3{font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.3;margin:0 0 14px;scroll-margin-top:12px}
+.practice-carousel [data-slide]{min-width:0}
+.practice-carousel [data-slide] pre{max-width:100%;overflow:auto}
+.practice-carousel .carousel-controls span{text-align:center;white-space:normal;line-height:1.3}
+@media(max-width:600px){
+    .practice-carousel .jump{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+    .practice-carousel .jump a{flex:0 0 auto;white-space:nowrap}
+    .practice-carousel .carousel-toolbar{padding:10px}
+    .practice-carousel .carousel-note{font-size:.8rem}
+    .practice-carousel .carousel-controls{grid-template-columns:minmax(0,1fr) minmax(80px,1fr) minmax(0,1fr)}
+}
