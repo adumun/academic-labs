@@ -48,3 +48,7 @@ Aplicación en Cuenta simple v1.4.0: preparar src con IntelliJ o editor; verific
 ## Presentación por capítulos y microdiapositivas (v1.5.0)
 
 Cada capítulo agrupa microdiapositivas con una intención principal; separar preparación, concepto, código, acción, verificación y evidencia cuando la extensión lo requiera. El checkpoint es la última diapositiva del capítulo y conserva su identidad y contrato de exportación. Navegación anterior/siguiente continua entre capítulos, selección directa de capítulo y diapositiva, anclas estables, sin autoavance ni bloqueo por confirmación. No recortar explicaciones técnicas para reducir scroll; dividirlas. El código extenso puede desplazarse dentro de su bloque. Sin JavaScript, mantener las instrucciones disponibles. Validar navegación y estado en pruebas y revisar móvil real antes de aceptación.
+
+## Presentación de comandos (v1.6.0)
+
+Toda instrucción de ejecución debe presentar los comandos en un bloque visual de terminal, con shell identificado cuando corresponda, prompt decorativo no incluido en el comando, entrada seleccionable y salida esperada diferenciada. No simular ejecución real ni confundir comandos con código fuente. Las explicaciones técnicas se conservan. Los comandos compatibles pueden compartir bloque; especificar uno por vez y detenerse si falla la compilación. Los fragmentos de código fuente y los árboles de archivos permanecen diferenciados.

@@ -5,3 +5,7 @@ PR de UX independiente, basado en el piloto pedagógico v1.2.0; v1.3.0 para dist
 ## v1.5.0 — capítulos y microdiapositivas
 
 4 capítulos, 35 microdiapositivas (12/7/9/7), 4 checkpoints finales. Se conservan anclas #paso-N como entrada al capítulo y nuevas #cap-N-slide-M. Los cuatro artículos data-item siguen siendo la unidad de evidencia, sin duplicación ni reemplazo de formularios. Navegación continua y selección directa; un único capítulo y microdiapositiva visibles. Sin JS quedan las instrucciones visibles; no se añade persistencia de datos tras recarga. Resaltado Java existente intacto. Validación con dobles DOM, no prueba visual real.
+
+## v1.6.0 — bloques de terminal
+
+Comandos en figure/pre/kbd con etiqueta de shell y prompt decorativo CSS; salida esperada en figure/pre/samp. Sin JS nuevo, ejecución ficticia ni cambios en código Java/evidencia. Mantiene 35 slides. Prueba estática distingue las entradas de los cuatro bloques Java.

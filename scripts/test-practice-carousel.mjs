@@ -16,6 +16,13 @@ for(let c=1;c<=4;c++){
 }
 const sources = [...html.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/g)].map(m => m[1]);
 assert.equal(sources.length,4);
+const commandBlocks=[...html.matchAll(/<figure class="practice-terminal"><figcaption>([^<]+)<\/figcaption><pre>([\s\S]*?)<\/pre><\/figure>/g)];
+const commands=commandBlocks.flatMap(m=>[...m[2].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(x=>x[1]));
+assert.deepEqual([...new Set(commands)].sort(),['Get-ChildItem','Get-Location','cd src','java -cp . Main','java -version','javac -version','javac Main.java','javac Main.java Cuenta.java','ls','pwd'].sort());
+assert.ok(commandBlocks.every(m=>!m[2].includes('<code>')&&m[2].includes('<kbd>')));
+assert.equal((html.match(/class="practice-terminal terminal-output"/g)||[]).length,3);
+assert.ok(!/<code>(?:javac [^<]+|java -[^<]+|cd src|Get-Location|Get-ChildItem|pwd|ls)<\/code>/.test(html));
+console.log('Terminal: command and shell labels, separate output, no Java snippet contamination PASS');
 function element(extra = {}) {
     const handlers = new Map(), attrs = new Map();
     return {hidden:false,disabled:false,textContent:'',value:'',

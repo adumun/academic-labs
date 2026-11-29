@@ -56,3 +56,14 @@
     .practice-carousel .carousel-note{font-size:.8rem}
     .practice-carousel .carousel-controls{grid-template-columns:minmax(0,1fr) minmax(80px,1fr) minmax(0,1fr)}
 }
+
+/* Read-only terminal instructions, not an emulator. */
+.practice-carousel .practice-terminal{min-width:0;max-width:100%;margin:12px 0 16px;border:1px solid #334155;border-radius:10px;background:#101821;overflow:hidden}
+.practice-carousel .practice-terminal figcaption{display:flex;align-items:center;gap:9px;padding:9px 12px;background:#253448;color:#e3effa;font:600 .79rem system-ui,sans-serif}
+.practice-carousel .practice-terminal figcaption::before{content:">_";font:700 .9rem ui-monospace,monospace;color:#87dcd1}
+.practice-carousel .practice-terminal pre{margin:0;padding:13px 12px;border-radius:0;background:#101821;color:#e6edf3;line-height:1.6;white-space:pre;overflow-x:auto;font-family:ui-monospace,Consolas,monospace}
+.practice-carousel .practice-terminal kbd,.practice-carousel .practice-terminal samp{font:inherit;white-space:pre;background:none;color:inherit}
+.practice-carousel .terminal-line{display:inline-flex;align-items:baseline;gap:10px}
+.practice-carousel .terminal-prompt::before{content:attr(data-prompt);color:#87dcd1;font-weight:700;user-select:none}
+.practice-carousel .terminal-output pre{color:#a8df9e}
+@media(max-width:600px){.practice-carousel .practice-terminal pre{font-size:.84rem;padding:11px 10px}.practice-carousel .practice-terminal figcaption{font-size:.75rem}}
