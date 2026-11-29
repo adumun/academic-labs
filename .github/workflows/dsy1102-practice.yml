@@ -7,6 +7,7 @@ on:
       - 'scripts/test-dsy1102-practice.mjs'
       - 'scripts/test-cuenta-simple-java.py'
       - 'scripts/test-practice-evidence.mjs'
+      - 'scripts/test-practice-carousel.mjs'
       - '.github/workflows/dsy1102-practice.yml'
       - 'docs/quality/**'
   push:
@@ -17,6 +18,7 @@ on:
       - 'scripts/test-dsy1102-practice.mjs'
       - 'scripts/test-cuenta-simple-java.py'
       - 'scripts/test-practice-evidence.mjs'
+      - 'scripts/test-practice-carousel.mjs'
       - '.github/workflows/dsy1102-practice.yml'
       - 'docs/quality/**'
 permissions:
@@ -42,3 +44,7 @@ jobs:
         run: python3 scripts/test-cuenta-simple-java.py
       - name: Verify evidence behavior with isolated DOM doubles
         run: node scripts/test-practice-evidence.mjs
+      - name: Verify carousel navigation and syntax highlighting
+        run: |
+          node --check activities/dsy1102-practice-shared/practice-carousel.js
+          node scripts/test-practice-carousel.mjs
